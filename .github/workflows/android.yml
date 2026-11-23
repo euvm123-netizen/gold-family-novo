@@ -1,3 +1,4 @@
+
 name: APK para Android
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Obter código
         uses: actions/checkout@v4
@@ -25,6 +27,9 @@ jobs:
 
       - name: Instalar dependências
         run: npm install
+
+      - name: Adicionar plataforma Android
+        run: npx cap add android
 
       - name: Sincronizar Capacitor
         run: npx cap sync android

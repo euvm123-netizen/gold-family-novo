@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Gold Family</title>
+
+<style>
+:root{--gold:#D71920;--gold-light:#FCE8E9;--gold-soft:#FFF5F5;--gold-bright:#E85A60;--gold-deep:#B51219;--ink:#303840;--muted:#77818A;--line:#E2E6E9;--green:#159B78;--red:#D71920;--income-bg:#E3F5F4;--income-fg:#176D6B;--expense-bg:#FCEBEC;--expense-fg:#8E3035;--distribution-bg:#EDF6F6;--distribution-fg:#426C70;--total-bg:#F2F5F6;--total-fg:#3C4B54;--balance-bg:#00A6A0;--balance-fg:#FFFFFF;--head-bg:#D71920;--head-fg:#FFFFFF}
+*{box-sizing:border-box}body{margin:0;background:#FFFFFF;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#FFFFFF;border-bottom:1px solid var(--line);padding:16px 16px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #2637460A}
+.head{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:0;min-height:64px}.brand{font-weight:900;letter-spacing:1.8px;color:#D71920;background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:#D71920;font-size:36px;line-height:1.08;text-shadow:0 1px 0 #F0D69A,0 1px 2px #70480B80,0 2px 4px #4A300055}.crowned-letter{display:inline-block;position:relative}.crown-icon{position:absolute;width:27px;height:19px;left:50%;top:-15px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 1px 1px #765B0060)}.crown-icon path,.crown-icon circle{fill:url(#gfGold)}.brand-logo-defs{position:absolute;width:0;height:0;overflow:hidden}.budget-title{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;letter-spacing:inherit;padding:0;cursor:pointer}.budget-title:hover{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+main{max-width:1400px;margin:18px auto;padding:0 12px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 10px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.toolbar-year{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;min-width:0}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.yearbox{position:relative;display:flex;align-items:center;background:#F5F7F8;border:1px solid #DCE2E6;border-radius:9px;padding:3px;box-shadow:none;min-height:38px}
+#yearPickerTrigger{border:0;background:transparent;border-radius:6px;padding:5px 12px;font-size:14px;font-weight:750;color:var(--ink);cursor:pointer;min-width:82px}
+#yearPickerTrigger:focus-visible{outline:2px solid #0066CC}
+.year-picker{position:absolute;top:calc(100% + 7px);left:0;z-index:20;width:260px;padding:9px;background:#FFFFFF;border:1px solid #DCE2E6;border-radius:11px;box-shadow:0 8px 28px #26374624}
+.year-picker[hidden]{display:none}
+.year-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:7px;font-weight:750}
+.year-picker-head button{border:1px solid #E1E5E8;background:#F5F7F8;border-radius:6px;padding:4px 9px;cursor:pointer}
+.year-picker-list{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-height:220px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.year-option{border:0;border-radius:6px;background:#F5F7F8;color:#34414A;padding:7px 2px;font:600 12px system-ui;cursor:pointer}
+.year-option:hover{background:#E7D9F0}
+.year-option[aria-current=true]{background:#A879C2;color:#FFFFFF}
+.zoom-controls{display:flex;align-items:center;justify-content:space-around;gap:3px;border:1px solid #DCE2E6;border-radius:9px;padding:3px 4px;background:#F5F7F8;flex:0 0 auto;white-space:nowrap;width:144px;min-height:38px}
+.zoom-controls button{border:0;background:#FCE8E9;color:#D71920;border-radius:6px;width:34px;height:30px;font-size:21px;font-weight:700;cursor:pointer;flex:0 0 34px}
+.zoom-controls span{font-size:11px;min-width:38px;text-align:center;color:#82909A;font-variant-numeric:tabular-nums}
+.save-file-button{background:#D71920;color:#FFFFFF;border-color:#D71920}.save-file-button.is-saved{background:#159B78;color:#FFFFFF;border-color:#159B78}.save-file-button.is-dirty{background:#D71920;color:#FFFFFF;border-color:#D71920}
+.table-wrap{overflow:auto;background:#FFFFFF;border:1px solid #E0E5E8;border-radius:12px;box-shadow:0 3px 14px #2637460A;max-height:calc(100vh - 190px)}
+table{border-collapse:separate;border-spacing:0;min-width:1180px;width:100%;font-size:12px}
+th,td{border-right:1px solid #DCE3E8;border-bottom:1px solid #DCE3E8;padding:2px 4px;text-align:center;white-space:nowrap}
+thead th{position:sticky;top:0;z-index:3;background:var(--head-bg);color:var(--head-fg);font-weight:800;padding:6px 4px;text-shadow:0 1px #FFF5}
+th:first-child,td:first-child{position:sticky;left:0;z-index:4;text-align:left;min-width:174px;width:174px;max-width:174px;padding-left:11px;background:#fff;box-shadow:2px 0 4px #315D7D0A}
+.section td:first-child,.addrow td:first-child{z-index:5}
+.name-edit{border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:2px 0;cursor:pointer;min-width:0;white-space:normal}
+.name-edit:hover{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.name-edit:focus-visible{outline:2px solid #00A6A0;border-radius:3px}
+thead th:first-child{z-index:6;background:var(--head-bg);color:var(--head-fg)}
+td:last-child,th:last-child{border-right:0}
+.section td{font-weight:800;letter-spacing:1px;text-align:left;padding:6px 11px}
+.section td{background:inherit}
+.section.income{background:#00A6A0;color:#fff}
+.section.expense{background:#D71920;color:#fff}
+.section.distribution{background:#DDF1F0;color:#246B69}
+.section td:first-child{background:inherit;box-shadow:none}
+.section.income td{background:#00A6A0;color:#fff}
+.section.expense td{background:#D71920;color:#fff}
+.section.distribution td{background:#DDF1F0;color:#246B69}
+.section td:first-child{background:inherit;box-shadow:none}
+.income-row td{background:#E3F5F4;color:#176D6B}
+.income-row td:first-child{background:#E3F5F4;color:#176D6B}
+.expense-row td{background:#FCEBEC;color:#8E3035}
+.expense-row td:first-child{background:#FCEBEC;color:#8E3035}
+.distribution-row td{background:#EDF6F6;color:#426C70}
+.distribution-row td:first-child{background:#EDF6F6;color:#426C70}
+.line-name{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:550}
+.del{border:0;background:transparent;color:#b8aa94;font-size:15px;cursor:pointer;padding:0 3px;line-height:1}
+.del:hover{color:var(--red)}
+.moneycell{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;min-width:76px;min-height:27px;padding:5px 2px 0}
+.amount{width:66px;min-width:0;border:1px solid transparent;border-radius:5px;padding:2px 1px;text-align:center;background:transparent;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.amount:focus{outline:1px solid #00A6A0;background:#FFFFFF;border-color:#00A6A0}
+.pct{position:absolute;top:1px;right:2px;border:0;border-radius:4px;background:transparent;color:#A9B0B5;padding:1px 3px;font-size:10px;font-weight:600;line-height:1.25;min-width:20px;cursor:pointer}
+.pct.empty{color:#B7BFC4;background:transparent;font-size:11px}
+.pct:hover{background:#EEF1F3;color:#7D8991}
+.annual{font-weight:750;background:#F1F5F7;font-variant-numeric:tabular-nums;color:#486273}
+.total td{font-weight:800;background:var(--total-bg);color:var(--total-fg)}
+.total.income-total td{background:#D9F0EF;color:#176D6B}
+.total.expense-total td{background:#D71920;color:#fff}
+.total.distribution-total td{background:#DDF1F0;color:#246B69}
+.total td:first-child{background:var(--total-bg);color:var(--total-fg)}
+.balance td{font-weight:850;background:#008F89;color:#fff}
+.balance td:first-child{background:#008F89;color:#fff}
+.addrow td{background:#F7F9FA;color:#65727A;text-align:left;padding:5px 11px}
+.addrow button{border:0;background:transparent;color:#D71920;font-weight:750;cursor:pointer;padding:1px 0;font-size:12px}
+.addrow button:hover{text-decoration:underline}
+tfoot td{background:#FFF8E9}
+.note{font-size:11px;color:var(--muted);padding:12px 3px 24px}
+.mobilehint{display:none}
+@media(max-width:700px){header{padding:10px 12px}.brand-wrap{gap:0;min-height:58px}.brand{font-size:29px;letter-spacing:1.4px}.crown-icon{width:24px;height:17px;top:-13px}main{margin:12px auto;padding:0 8px}.table-wrap{max-height:calc(100vh - 145px)}.info{font-size:11px;align-items:flex-start}.toolbar-year{gap:5px}.zoom-controls{width:144px;min-height:38px}.zoom-controls button{width:34px;height:30px;flex-basis:34px}.zoom-controls span{min-width:38px}}
+
+/* Identidade cromática fixa por área */
+:root{--head-bg:#0066CC;--head-fg:#FFFFFF}
+.section.income td{background:#A8E66B;color:#214D16}
+.section.expense td{background:#E51B23;color:#FFFFFF}
+.section.distribution td{background:#FFD400;color:#513F00}
+.income-row td,.income-row td:first-child{background:#F0FBDD;color:#315A20}
+.expense-row td,.expense-row td:first-child{background:#FFF0F0;color:#8F1018}
+.distribution-row td,.distribution-row td:first-child{background:#FFF8CC;color:#765B00}
+.total.income-total td{background:#DDF3C6;color:#315A20}
+.total.expense-total td{background:#D71920;color:#FFFFFF}
+.total.distribution-total td{background:#FFD400;color:#513F00}
+.balance td,.balance td:first-child{background:#168A36;color:#FFFFFF}
+/* Coluna ANUAL uniforme: exatamente o azul da marca HTML. */
+thead th:last-child,tbody td:last-child{background:#0066CC!important;color:#FFFFFF!important;border-left:1px solid #FFFFFF!important;font-weight:850}
+tbody tr.total td:last-child,tbody tr.balance td:last-child{background:#0066CC!important;color:#FFFFFF!important;font-weight:900}
+.addrow td{background:#F7F9FA;color:#65727A}
+.addrow button{color:#0066CC}
+/* Cabeçalho azul forte e edição direta em todos os campos editáveis */
+.amount:focus,.pct-input:focus,.inline-edit:focus{outline:2px solid #0066CC!important;background:#FFFFFF!important;border-color:#0066CC!important;color:#17212B!important;box-shadow:0 0 0 2px #0066CC18}
+.pct-input{position:absolute;top:1px;right:2px;width:36px;min-width:30px;border:1px solid transparent;border-radius:4px;background:transparent;color:#A9B0B5;padding:1px 2px;font:600 10px/1.25 system-ui;text-align:center;cursor:text}
+.pct-input:focus{z-index:2}
+.inline-edit{min-width:0;max-width:100%;width:100%;border:1px solid #0066CC;border-radius:4px;background:#fff;color:var(--ink);font:inherit;padding:3px 4px}
+.budget-title.inline-edit{width:100%;min-width:110px;font-weight:800;text-align:left}
+
+
+/* Correção visual: meses uniformes e coluna ANUAL contínua. */
+.income-row td,.income-row td:first-child{background:#F0FBDD!important;color:#315A20!important}
+.expense-row td,.expense-row td:first-child{background:#FFF0F0!important;color:#8F1018!important}
+.distribution-row td,.distribution-row td:first-child{background:#FFF8CC!important;color:#765B00!important}
+/* Coluna ANUAL em roxo suave, harmonizada com as restantes áreas. */
+tbody tr>td:last-child{background:#F1E8F6!important;color:#624477!important;font-weight:800;border-left:2px solid #D7C4E3!important}
+tbody tr.total>td:last-child{background:#E5D6EE!important;color:#57366D!important;font-weight:900;border-left:2px solid #C5A9D7!important}
+tbody tr.section>td:last-child{background:#B58ACB!important;color:#38234A!important;border-left:2px solid #A879C2!important}
+tbody tr.addrow>td:last-child{background:#F1E8F6!important;color:#624477!important;border-left:2px solid #D7C4E3!important}
+tbody tr.balance>td:last-child{background:#DCC8E8!important;color:#57366D!important;border-left:2px solid #C5A9D7!important}
+
+
+/* Coluna ANUAL: azul idêntico ao cabeçalho ORÇAMENTO, em toda a altura. */
+thead th:last-child,
+tbody tr>td:last-child{background:#0066CC!important;color:#FFFFFF!important;border-left:1px solid #4D9BE8!important;font-weight:800}
+
+/* Fixação real das duas referências da tabela: cabeçalho e primeira coluna.
+   As células fixas têm sempre fundo opaco para impedir que as restantes passem por baixo. */
+.table-wrap{padding:0!important;scrollbar-gutter:stable!important;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0}
+thead th{position:sticky;top:0;z-index:20;background:#0066CC!important;color:#FFFFFF!important}
+thead th:first-child{left:0;z-index:40;background:#0066CC!important;color:#FFFFFF!important}
+tbody td:first-child{position:sticky;left:0;z-index:10;background:#FFFFFF;isolation:isolate}
+tbody tr.income-row td:first-child{background:#F0FBDD!important;color:#315A20!important}
+tbody tr.expense-row td:first-child{background:#FFF0F0!important;color:#8F1018!important}
+tbody tr.distribution-row td:first-child{background:#FFF8CC!important;color:#765B00!important}
+tbody tr.section.income td:first-child{background:#A8E66B!important;color:#214D16!important}
+tbody tr.section.expense td:first-child{background:#E51B23!important;color:#FFFFFF!important}
+tbody tr.section.distribution td:first-child{background:#FFD400!important;color:#513F00!important}
+tbody tr.addrow td:first-child{background:#F7F9FA!important;color:#65727A!important}
+tbody tr.income-total td:first-child{background:#DDF3C6!important;color:#315A20!important}
+tbody tr.expense-total td:first-child{background:#D71920!important;color:#FFFFFF!important}
+tbody tr.distribution-total td:first-child{background:#FFD400!important;color:#513F00!important}
+tbody tr.balance td:first-child{background:#168A36!important;color:#FFFFFF!important}
+
+/* Geometria retangular. O afastamento lateral fica fora da área rolável. */
+*,*::before,*::after{border-radius:0!important}
+main{padding-left:2mm!important;padding-right:2mm!important}
+.table-wrap::-webkit-scrollbar{width:8px;height:8px}
+.table-wrap::-webkit-scrollbar-track{background:#EEF2F5}
+.table-wrap::-webkit-scrollbar-thumb{background:#AAB7C2;border:1px solid #EEF2F5}
+.yearbox,#yearPickerTrigger,.year-picker,.year-picker-head button,.year-option,
+.zoom-controls,.zoom-controls button{border-radius:0!important}
+
+
+.bottom-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:8px 0 0;padding:0 2px}
+.action-button{border:1px solid #0066CC;background:#FFFFFF;color:#0066CC;padding:9px 13px;font:700 12px system-ui;cursor:pointer;min-height:38px}
+.action-button:disabled{opacity:.42;cursor:not-allowed}
+.report-button{background:#0066CC;color:#FFFFFF}
+@media print{header,.info,.bottom-actions,.note{display:none!important}main{margin:0!important;padding:0!important;max-width:none!important}.table-wrap{overflow:visible!important;max-height:none!important;border:0!important;box-shadow:none!important}table{min-width:0!important;width:100%!important;font-size:9px!important}th,td{padding:3px 2px!important;position:static!important}th:first-child,td:first-child{position:static!important;min-width:110px!important;width:110px!important;max-width:110px!important}}
+
+/* A coluna ANUAL acompanha a cor da respetiva linha, do início ao fim. */
+tbody tr.income-row>td:last-child{background:#F0FBDD!important;color:#315A20!important;border-left:1px solid #DCE3E8!important}
+tbody tr.expense-row>td:last-child{background:#FFF0F0!important;color:#8F1018!important;border-left:1px solid #DCE3E8!important}
+tbody tr.distribution-row>td:last-child{background:#FFF8CC!important;color:#765B00!important;border-left:1px solid #DCE3E8!important}
+tbody tr.income-total>td:last-child{background:#DDF3C6!important;color:#315A20!important;border-left:1px solid #DCE3E8!important}
+tbody tr.expense-total>td:last-child{background:#D71920!important;color:#FFFFFF!important;border-left:1px solid #DCE3E8!important}
+tbody tr.distribution-total>td:last-child{background:#FFD400!important;color:#513F00!important;border-left:1px solid #DCE3E8!important}
+tbody tr.balance>td:last-child{background:#168A36!important;color:#FFFFFF!important;border-left:1px solid #DCE3E8!important}
+tbody tr.section.income>td:last-child{background:#A8E66B!important;color:#214D16!important;border-left:1px solid #DCE3E8!important}
+tbody tr.section.expense>td:last-child{background:#E51B23!important;color:#FFFFFF!important;border-left:1px solid #DCE3E8!important}
+tbody tr.section.distribution>td:last-child{background:#FFD400!important;color:#513F00!important;border-left:1px solid #DCE3E8!important}
+tbody tr.addrow>td:last-child{background:#F7F9FA!important;color:#65727A!important;border-left:1px solid #DCE3E8!important}
+
+/* Ajustes solicitados: percentagens compactas no canto superior direito e valores dourados mais escuros. */
+.pct-input{top:0!important;right:1px!important;width:22px!important;min-width:22px!important;height:8px!important;padding:0!important;font:600 7px/1 system-ui!important;text-align:right!important;color:#B7BEC3!important;letter-spacing:-.15px!important;border:0!important;border-radius:0!important;background:transparent!important;z-index:1!important}
+.pct-input:focus{z-index:3!important;color:#7F898F!important;background:#FFFFFF!important;outline:1px solid #0066CC!important}
+tbody tr.distribution-row td,tbody tr.distribution-row td:first-child,tbody tr.distribution-row>td:last-child{color:#594500!important}
+tbody tr.distribution-total td,tbody tr.distribution-total td:first-child,tbody tr.distribution-total>td:last-child{color:#403200!important}
+
+
+/* Personalização solicitada: marca dourada e primeira coluna redimensionável. */
+:root{--first-col-width:174px}
+.brand{-webkit-text-fill-color:#D71920!important;color:#D71920!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;text-shadow:none!important}
+.crown-icon path,.crown-icon circle{fill:#D71920!important}
+.crown-icon{filter:none!important}
+th:first-child,td:first-child{min-width:var(--first-col-width)!important;width:var(--first-col-width)!important;max-width:var(--first-col-width)!important}
+.first-column-header{position:sticky!important;left:0;z-index:45!important;padding-right:12px!important}
+.column-resizer{position:absolute;top:0;right:0;width:10px;height:100%;cursor:col-resize;touch-action:none;z-index:60}
+.column-resizer::after{content:"";position:absolute;top:0;bottom:0;right:3px;width:2px;background:#FFFFFF80}
+.column-resizer:hover::after{background:#FFFFFF}
+.data-row{user-select:none}
+.data-row td:first-child{cursor:grab;touch-action:none}
+.data-row.dragging{opacity:.45}
+.data-row.drop-target td:first-child{box-shadow:inset 0 3px 0 #0066CC!important}
+@media(max-width:700px){.column-resizer{width:14px}.data-row td:first-child{touch-action:none}}
+
+#autoSaveStatus{display:none!important}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./gold-family-icon.svg">
+<link rel="apple-touch-icon" href="./gold-family-icon.svg">
+<meta name="theme-color" content="#D71920">
+<script>window.GF_SHARED_DATA={"token":"gf-family-2026-import-20261121-v2","years":{"2026":[{"id":"inc1","name":"👨🏿‍💼 Vadinho","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"inc2","name":"🪙 Excel","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"inc3","name":"💚 Celeiro","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1263.77,1167.58,1167.0]},{"id":"inc4","name":"💄 Maquilhagem","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"exp1","name":"👨🏿‍💼 Vadinho","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,60.0,60.0,60.0],"pcts":[0,0,0,0,0,0,0,0,0,4.747699344,5.1388341698,5.1413881748]},{"id":"exp2","name":"👩🏽‍💼 Jéssica","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,60.0,60.0,60.0],"pcts":[0,0,0,0,0,0,0,0,0,4.747699344,5.1388341698,5.1413881748]},{"id":"exp3","name":"🏠 Habitação","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,1.3451814808,2.5694170849,2.5706940874]},{"id":"exp4","name":"👨‍🎓 Educação","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp5","name":"🚗 Mobilidade","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,380.0,400.0,400.0],"pcts":[0,0,0,0,0,0,0,0,0,30.0687625122,34.2588944655,34.2759211654]},{"id":"exp6","name":"❤️‍🩹 Saúde","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp7","name":"🏖 Viagens&aniversários","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp8","name":"⛔ Multas","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,466.76,10.0,10.0],"pcts":[0,0,0,0,0,0,0,0,0,36.9339357636,0.8564723616,0.8568980291]},{"id":"exp9","name":"🤑 Gastos adicionais","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.58,10.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,0.9061477586,0.8568980291]},{"id":"dist1","name":"🚨 Emergência","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist2","name":"💵 Investimento","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist3","name":"💰 Poupança (casa)","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist4","name":"👨‍👩‍👧‍👦 Filhos","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist5","name":"🏛 Reforma","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0] }]},"title":"ORÇAMENTO FAMILIAR 2026","zoom":100};</script>
+</head>
+<body>
+<header><div class="head">
+ <svg class="brand-logo-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="gfGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D71920"/><stop offset="0.28" stop-color="#D71920"/><stop offset="0.56" stop-color="#D71920"/><stop offset="0.78" stop-color="#D71920"/><stop offset="1" stop-color="#D71920"/></linearGradient></defs></svg>
+ <div class="brand-wrap"><div class="brand" aria-label="Gold Family"><span>Gold </span><span>F</span><span>a</span><span class="crowned-letter">m<svg class="crown-icon" viewBox="0 0 24 17" role="img" aria-label="Coroa"><path d="M2 5.2 6.8 9.1 11.9 1.5 17.2 9.1 22 5.2 20.2 14.3H3.8L2 5.2Z"/><path d="M4 15.2H20V17H4Z"/><circle cx="2" cy="4" r="1.5"/><circle cx="12" cy="1.5" r="1.5"/><circle cx="22" cy="4" r="1.5"/></svg></span><span>ily</span></div></div>
+</div></header>
+<main>
+<div class="info">
+ <div class="toolbar-year"><span>Ano</span><div class="yearbox"><button id="yearPickerTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">2026 ▾</button><div id="yearPicker" class="year-picker" role="dialog" aria-label="Escolher ano" hidden><div class="year-picker-head"><button id="yearBack" type="button" aria-label="Ver anos anteriores">−10</button><span>Escolher ano</span><button id="yearForward" type="button" aria-label="Ver anos seguintes">+10</button></div><div id="yearPickerList" class="year-picker-list"></div></div></div><div class="zoom-controls" aria-label="Controlos de zoom"><button id="zoomOut" title="Diminuir tamanho">−</button><span id="zoomLabel">100%</span><button id="zoomIn" title="Aumentar tamanho">＋</button></div></div>
+ <div class="tools"></div>
+</div>
+<div class="table-wrap">
+<table id="budget">
+<thead><tr><th class="first-column-header"><button id="budgetTitle" class="budget-title" type="button" title="Clique para alterar o nome do orçamento">ORÇAMENTO</button><span id="columnResizer" class="column-resizer" role="separator" aria-orientation="vertical" aria-label="Ajustar largura da primeira coluna" title="Arraste para ajustar a largura"></span></th><th>Jan.</th><th>Fev.</th><th>Mar.</th><th>Abr.</th><th>Mai.</th><th>Jun.</th><th>Jul.</th><th>Ago.</th><th>Set.</th><th>Out.</th><th>Nov.</th><th>Dez.</th><th>ANUAL</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+<div class="bottom-actions"><button id="undoAction" class="action-button" type="button" disabled title="Reverter a última alteração">↶ Voltar atrás</button></div>
+
+</main>
+<script>
+const months=['Jan.','Fev.','Mar.','Abr.','Mai.','Jun.','Jul.','Ago.','Set.','Out.','Nov.','Dez.'];
+const defaults=[
+ {id:'inc1',name:'Vadinho',type:'income',values:Array(12).fill(0)},
+ {id:'inc2',name:'Jéssica',type:'income',values:Array(12).fill(0)},
+ {id:'exp1',name:'Vadinho',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp2',name:'Jéssica',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp3',name:'Habitação',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp4',name:'Educação',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp5',name:'Mobilidade',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp6',name:'Saúde',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp7',name:'Viagens e aniversários',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp8',name:'Multas',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'exp9',name:'Gastos adicionais',type:'expense',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'dist1',name:'Emergência',type:'distribution',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'dist2',name:'Investimento',type:'distribution',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'dist3',name:'Poupança (casa)',type:'distribution',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'dist4',name:'Filhos',type:'distribution',values:Array(12).fill(0),pcts:Array(12).fill(0)},
+ {id:'dist5',name:'Reforma',type:'distribution',values:Array(12).fill(0),pcts:Array(12).fill(0)}
+];
+let year=2026, data={};
+const TITLE_KEY='gold-family-budget-title', ZOOM_KEY='gold-family-zoom';
+const SHARED_DATA = window.GF_SHARED_DATA || null;
+const $=s=>document.querySelector(s);
+function key(y){return 'gold-family-v1-'+y}
+function fresh(){return JSON.parse(JSON.stringify(defaults))}
+const BACKUP_PREFIX='gold-family-auto-backup-v1-';
+const BACKUP_LIMIT=14;
+function normalizeRows(rows){rows.forEach(r=>{if(r.type!=='income'){if(!Array.isArray(r.pcts))r.pcts=Array(12).fill(0);else r.pcts=r.pcts.map(v=>v==null?0:v)}});return rows}
+function backupKey(y){return BACKUP_PREFIX+y}
+function load(y){
+ try{
+  if(SHARED_DATA && SHARED_DATA.years && Array.isArray(SHARED_DATA.years[y])){
+   const marker='gold-family-imported-'+SHARED_DATA.token+'-'+y;
+   if(localStorage.getItem(marker)!=='1'){
+    const imported=normalizeRows(JSON.parse(JSON.stringify(SHARED_DATA.years[y])));
+    localStorage.setItem(key(y),JSON.stringify(imported));localStorage.setItem(marker,'1');return imported;
+   }
+  }
+  const raw=localStorage.getItem(key(y));
+  if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return normalizeRows(parsed)}
+ }catch(e){}
+ // Se o registo principal estiver ausente ou danificado, tenta recuperar a cópia automática mais recente.
+ try{const history=JSON.parse(localStorage.getItem(backupKey(y))||'[]');if(Array.isArray(history)&&history.length){for(let i=history.length-1;i>=0;i--){if(Array.isArray(history[i].data)){const recovered=normalizeRows(history[i].data);localStorage.setItem(key(y),JSON.stringify(recovered));return recovered}}}}catch(e){}
+ return fresh();
+}
+function setAutoSaveStatus(message,ok=true){const el=$('#autoSaveStatus');if(el){el.textContent=message;el.style.color=ok?'#159B78':'#D71920'}}
+function save(){
+ try{
+  const snapshot=JSON.stringify(data);
+  localStorage.setItem(key(year),snapshot);
+  const today=new Date().toISOString().slice(0,10);
+  let history=[];
+  try{const parsed=JSON.parse(localStorage.getItem(backupKey(year))||'[]');if(Array.isArray(parsed))history=parsed}catch(e){}
+  // Atualiza a cópia do dia; mantém até 14 cópias diárias por ano.
+  const existing=history.findIndex(item=>item.date===today);
+  const entry={date:today,savedAt:new Date().toISOString(),data:JSON.parse(snapshot)};
+  if(existing>=0)history[existing]=entry;else history.push(entry);
+  history=history.slice(-BACKUP_LIMIT);
+  try{localStorage.setItem(backupKey(year),JSON.stringify(history))}
+  catch(storageError){history=history.slice(-7);localStorage.setItem(backupKey(year),JSON.stringify(history))}
+  setAutoSaveStatus('',true);
+ }catch(e){setAutoSaveStatus('',false);console.error('GOLD FAMILY autosave:',e)}
+}
+window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+// Histórico de alterações para permitir reverter enganos (até 60 passos).
+const undoStack=[];
+function updateUndoButton(){const b=$('#undoAction');if(b)b.disabled=undoStack.length===0}
+function markFileDirty(){setAutoSaveStatus('',true)}
+function markFileSaved(){setAutoSaveStatus('',true)}
+function rememberUndo(){undoStack.push({year,data:JSON.parse(JSON.stringify(data)),title:$('#budgetTitle')?.textContent||'ORÇAMENTO'});if(undoStack.length>60)undoStack.shift();updateUndoButton();markFileDirty()}
+function undoLast(){if(!undoStack.length)return;save();const previous=undoStack.pop();year=previous.year;data=JSON.parse(JSON.stringify(previous.data));$('#yearPickerTrigger').textContent=year+' ▾';const title=previous.title||'ORÇAMENTO';$('#budgetTitle').textContent=title;try{localStorage.setItem(TITLE_KEY,title)}catch(e){}save();render();renderYearPicker();updateUndoButton();markFileDirty()}
+$('#undoAction').addEventListener('click',undoLast);
+function money(n){return (Number(n)||0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function total(type,m){return data.filter(x=>x.type===type).reduce((s,x)=>s+(Number(x.values[m])||0),0)}
+function available(m){return total('income',m)-total('expense',m)}
+function annual(r){return r.values.reduce((s,v)=>s+(Number(v)||0),0)}
+function render(){
+ const body=$('#body');body.innerHTML='';
+ const sections=[['income','RENDIMENTOS','income'],['expense','DESPESAS','expense'],['distribution','DISTRIBUIÇÃO','distribution']];
+ sections.forEach(([type,label,cls])=>{
+  const tr=document.createElement('tr');tr.className='section '+cls;tr.innerHTML=`<td>${label}</td><td colspan="12"></td><td class="annual-column"></td>`;body.appendChild(tr);
+  data.filter(r=>r.type===type).forEach(r=>body.appendChild(row(r)));
+  const add=document.createElement('tr');add.className='addrow';add.innerHTML=`<td><button data-add="${type}">＋ Adicionar ${type==='income'?'rendimento':type==='expense'?'despesa':'distribuição'}</button></td><td colspan="12"></td><td class="annual-column"></td>`;body.appendChild(add);
+  if(type==='income')body.appendChild(totalRow('TOTAL RENDIMENTOS','income'));
+  if(type==='expense')body.appendChild(totalRow('TOTAL DESPESAS','expense'));
+  if(type==='distribution'){body.appendChild(balanceRow())}
+ });
+}
+function row(r){
+ const tr=document.createElement('tr');tr.className='data-row '+r.type+'-row';let html=`<td><div class="line-name"><button class="name-edit" type="button" data-edit="${r.id}" title="Clique para alterar o nome">${esc(r.name)}</button><button class="del" title="Remover linha" data-del="${r.id}" aria-label="Remover ${esc(r.name)}">×</button></div></td>`;
+ for(let m=0;m<12;m++){
+  let pct=r.type==='income'?'':(Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})+'%');
+  html+=`<td><div class="moneycell"><input class="amount" inputmode="decimal" aria-label="${esc(r.name)} ${months[m]} em euros" data-id="${r.id}" data-month="${m}" value="${Number(r.values[m]||0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})}"><span>€</span>${r.type==='income'?'':`<input class="pct-input" type="text" inputmode="decimal" autocomplete="off" data-pct="${r.id}" data-month="${m}" aria-label="Percentagem de ${esc(r.name)} em ${months[m]}" title="Editar percentagem" value="${Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})}%">`}</div></td>`;
+ }
+ html+=`<td class="annual">${money(annual(r))}</td>`;tr.innerHTML=html;return tr;
+}
+function totalRow(label,type){let tr=document.createElement('tr');tr.className='total '+type+'-total';let h=`<td>${label}</td>`;for(let m=0;m<12;m++)h+=`<td>${money(total(type,m))}</td>`;h+=`<td class="annual">${money(data.filter(x=>x.type===type).reduce((s,x)=>s+annual(x),0))}</td>`;tr.innerHTML=h;return tr}
+function balanceRow(){let tr=document.createElement('tr');tr.className='balance';let h='<td>SALDO DISPONÍVEL</td>';for(let m=0;m<12;m++)h+=`<td>${money(available(m))}</td>`;let a=0;for(let m=0;m<12;m++)a+=available(m);h+=`<td>${money(a)}</td>`;tr.innerHTML=h;return tr}
+function recalcFromPct(r,m,p){let base=r.type==='expense'?total('income',m):available(m);r.pcts[m]=p;r.values[m]=Math.max(0,base*p/100)}
+function recalcPctFromValue(r,m,v){let base=r.type==='expense'?total('income',m):available(m);r.values[m]=v;r.pcts[m]=base>0?(v/base*100):0}
+function recalcDependents(m){
+ data.filter(r=>r.type==='expense'&&r.pcts?.[m]!=null).forEach(r=>r.values[m]=Math.max(0,total('income',m)*r.pcts[m]/100));
+ data.filter(r=>r.type==='distribution'&&r.pcts?.[m]!=null).forEach(r=>r.values[m]=Math.max(0,available(m)*r.pcts[m]/100));
+}
+function refresh(){save();render()}
+function parseLocalizedNumber(value){let raw=String(value).trim().replace(/%/g,'').replace(/\s/g,'').replace(/\./g,'').replace(',','.');return parseFloat(raw)}
+$('#body').addEventListener('focusin',e=>{const field=e.target.closest('.amount,.pct-input');if(field)requestAnimationFrame(()=>field.select())});
+$('#body').addEventListener('change',e=>{
+ const pctInput=e.target.closest('.pct-input');
+ if(pctInput){
+  let r=data.find(x=>x.id===pctInput.dataset.pct),m=+pctInput.dataset.month;if(!r)return;
+  rememberUndo();let n=parseLocalizedNumber(pctInput.value);if(!Number.isFinite(n)||n<0)n=0;
+  let base=r.type==='expense'?total('income',m):available(m);r.pcts[m]=n;r.values[m]=Math.max(0,base*n/100);
+  recalcDependents(m);refresh();return;
+ }
+ const inp=e.target.closest('.amount');if(!inp)return;
+ let r=data.find(x=>x.id===inp.dataset.id),m=+inp.dataset.month;if(!r)return;
+ rememberUndo();let v=parseLocalizedNumber(inp.value);if(!Number.isFinite(v)||v<0)v=0;
+ if(r.type==='income')r.values[m]=v;else recalcPctFromValue(r,m,v);
+ recalcDependents(m);refresh();
+});
+function beginInlineEdit(element,current,onSave){
+ const input=document.createElement('input');input.type='text';input.className='inline-edit';input.value=current;input.setAttribute('aria-label','Editar texto');
+ element.replaceWith(input);input.focus();input.select();let finished=false;
+ const finish=(save)=>{if(finished)return;finished=true;const value=input.value;if(save&&value.trim()){onSave(value);if(input.isConnected)input.replaceWith(element);}else{input.replaceWith(element);}};
+ input.addEventListener('blur',()=>finish(true));input.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();input.blur()}else if(ev.key==='Escape'){ev.preventDefault();finish(false)}});
+}
+$('#body').addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit]');if(edit){
+  const r=data.find(x=>x.id===edit.dataset.edit);if(!r)return;
+  beginInlineEdit(edit,r.name,value=>{if(value.trim()&&value.trim()!==r.name){rememberUndo();r.name=value.trim()}refresh()});return;
+ }
+ const d=e.target.closest('[data-del]');if(d){let r=data.find(x=>x.id===d.dataset.del);if(confirm(`Remover "${r.name}"? Os valores desta linha neste ano também serão removidos.`)){rememberUndo();data=data.filter(x=>x.id!==r.id);refresh()}return}
+ const a=e.target.closest('[data-add]');if(a){let type=a.dataset.add;let name=prompt('Nome do novo item:');if(!name||!name.trim())return;rememberUndo();let id=type+'-'+Date.now();data.push({id,name:name.trim(),type,values:Array(12).fill(0),...(type==='income'?{}:{pcts:Array(12).fill(0)})});refresh()}
+});
+
+// Redimensionar a primeira coluna arrastando o limite direito do cabeçalho.
+const FIRST_COL_KEY='gold-family-first-column-width';
+function setFirstColumnWidth(width,persist=true){
+ const w=Math.max(110,Math.min(520,Math.round(width)));
+ document.documentElement.style.setProperty('--first-col-width',w+'px');
+ if(persist){try{localStorage.setItem(FIRST_COL_KEY,String(w))}catch(e){}}
+}
+try{const savedWidth=Number(localStorage.getItem(FIRST_COL_KEY));if(savedWidth>0)setFirstColumnWidth(savedWidth,false)}catch(e){}
+(()=>{
+ const handle=$('#columnResizer');if(!handle)return;
+ let startX=0,startWidth=174,active=false;
+ handle.addEventListener('pointerdown',e=>{
+  e.preventDefault();e.stopPropagation();active=true;startX=e.clientX;
+  startWidth=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--first-col-width'))||174;
+  handle.setPointerCapture?.(e.pointerId);
+ });
+ handle.addEventListener('pointermove',e=>{if(active)setFirstColumnWidth(startWidth+e.clientX-startX,false)});
+ const finish=()=>{if(!active)return;active=false;const w=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--first-col-width'))||174;setFirstColumnWidth(w,true)};
+ handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
+})();
+
+// Reorganizar linhas mantendo o dedo/rato pressionado e movendo a linha.
+(()=>{
+ const body=$('#body');let drag=null,suppressClick=false;
+ function clearMarks(){body.querySelectorAll('.drop-target,.dragging').forEach(el=>el.classList.remove('drop-target','dragging'))}
+ body.addEventListener('pointerdown',e=>{
+  const cell=e.target.closest('td:first-child');const tr=cell?.closest('tr.data-row');
+  if(!tr||e.target.closest('button.del'))return;
+  drag={id:tr.querySelector('[data-edit]')?.dataset.edit,type:tr.classList.contains('income-row')?'income':tr.classList.contains('expense-row')?'expense':'distribution',startX:e.clientX,startY:e.clientY,lastY:e.clientY,active:false};
+ });
+ document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.active&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>8){
+   drag.active=true;suppressClick=true;
+   const source=body.querySelector(`[data-edit="${CSS.escape(drag.id)}"]`)?.closest('tr.data-row');
+   source?.classList.add('dragging');
+  }
+  if(!drag.active)return;
+  e.preventDefault();drag.lastY=e.clientY;clearMarks();
+  const rows=[...body.querySelectorAll('tr.data-row')].filter(r=>(drag.type==='income'?r.classList.contains('income-row'):drag.type==='expense'?r.classList.contains('expense-row'):r.classList.contains('distribution-row'))&&r.querySelector('[data-edit]')?.dataset.edit!==drag.id);
+  let target=rows.find(r=>{const b=r.getBoundingClientRect();return e.clientY>=b.top&&e.clientY<=b.bottom});
+  if(target)target.classList.add('drop-target');
+ },{passive:false});
+ function finish(){
+  if(!drag)return;
+  const d=drag;drag=null;
+  if(d.active){
+   const rows=[...body.querySelectorAll('tr.data-row')].filter(r=>(d.type==='income'?r.classList.contains('income-row'):d.type==='expense'?r.classList.contains('expense-row'):r.classList.contains('distribution-row'))&&r.querySelector('[data-edit]')?.dataset.edit!==d.id);
+   const target=rows.find(r=>{const b=r.getBoundingClientRect();return d.lastY>=b.top&&d.lastY<=b.bottom});
+   if(target){
+    const targetId=target.querySelector('[data-edit]')?.dataset.edit;
+    const from=data.findIndex(r=>r.id===d.id),to=data.findIndex(r=>r.id===targetId);
+    if(from>=0&&to>=0){
+     rememberUndo();const [item]=data.splice(from,1);
+     const adjusted=data.findIndex(r=>r.id===targetId);
+     const rect=target.getBoundingClientRect();
+     const insertAfter=d.lastY>rect.top+rect.height/2;
+     data.splice(adjusted+(insertAfter?1:0),0,item);
+     refresh();
+    }
+   }
+  }
+  clearMarks();
+  if(suppressClick)setTimeout(()=>{suppressClick=false},350);
+ }
+ document.addEventListener('pointerup',finish);
+ document.addEventListener('pointercancel',finish);
+ document.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}},true);
+})();
+
+function setYear(y){year=Math.max(1900,Math.min(2200,Number(y)||2026));$('#yearPickerTrigger').textContent=year+' ▾';data=load(year);$('#yearPickerTrigger').textContent=year+' ▾';renderYearPicker();render();updateUndoButton();renderYearPicker()}
+let yearWindowStart=2020;
+function renderYearPicker(){const list=$('#yearPickerList');if(!list)return;const start=Math.max(1900,Math.min(2161,yearWindowStart));yearWindowStart=start;let html='';for(let y=start;y<Math.min(2201,start+40);y++)html+=`<button type="button" class="year-option" data-year="${y}" ${y===year?'aria-current="true"':''}>${y}</button>`;list.innerHTML=html}
+function openYearPicker(){yearWindowStart=Math.max(1900,Math.min(2161,year-12));renderYearPicker();$('#yearPicker').hidden=false;$('#yearPickerTrigger').setAttribute('aria-expanded','true');requestAnimationFrame(()=>{const active=$('#yearPickerList [aria-current="true"]');if(active)active.scrollIntoView({block:'center'})})}
+function closeYearPicker(){$('#yearPicker').hidden=true;$('#yearPickerTrigger').setAttribute('aria-expanded','false')}
+$('#yearPickerTrigger').addEventListener('click',()=>$('#yearPicker').hidden?openYearPicker():closeYearPicker())
+$('#yearPickerList').addEventListener('click',e=>{const option=e.target.closest('[data-year]');if(!option)return;setYear(option.dataset.year);closeYearPicker()})
+$('#yearBack').addEventListener('click',()=>{yearWindowStart=Math.max(1900,yearWindowStart-10);renderYearPicker()})
+$('#yearForward').addEventListener('click',()=>{yearWindowStart=Math.min(2161,yearWindowStart+10);renderYearPicker()})
+document.addEventListener('click',e=>{if(!e.target.closest('.yearbox'))closeYearPicker()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYearPicker()})
+let zoom=100;
+function setZoom(v,persist=true){
+ zoom=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+ // 0% is the smallest usable setting (50% visual scale), so the controls remain accessible.
+ const visualScale=0.5+(zoom/200);
+ document.documentElement.style.zoom=String(visualScale);
+ $('#zoomLabel').textContent=zoom+'%';
+ if(persist){try{localStorage.setItem(ZOOM_KEY,String(zoom))}catch(e){}}
+}
+$('#zoomIn').onclick=()=>setZoom(zoom+5);
+$('#zoomOut').onclick=()=>setZoom(zoom-5);
+let firstSharedImport=false;
+try{firstSharedImport=!!(SHARED_DATA&&localStorage.getItem('gold-family-imported-'+SHARED_DATA.token+'-'+year)!=='1')}catch(e){}
+$('#budgetTitle').textContent=(()=>{try{return firstSharedImport&&SHARED_DATA.title?SHARED_DATA.title:(localStorage.getItem(TITLE_KEY)||'ORÇAMENTO')}catch(e){return 'ORÇAMENTO'}})();
+if(firstSharedImport&&SHARED_DATA.title){try{localStorage.setItem(TITLE_KEY,SHARED_DATA.title)}catch(e){}}
+$('#budgetTitle').onclick=()=>{
+ const el=$('#budgetTitle');const current=el.textContent;
+ beginInlineEdit(el,current,value=>{const title=value.trim()||current;if(title!==current)rememberUndo();el.textContent=title;markFileDirty();try{localStorage.setItem(TITLE_KEY,title)}catch(e){}save();});
+};
+try{const savedZoom=localStorage.getItem(ZOOM_KEY);if(firstSharedImport&&SHARED_DATA&&SHARED_DATA.zoom!=null){setZoom(SHARED_DATA.zoom,false);localStorage.setItem(ZOOM_KEY,String(SHARED_DATA.zoom))}else if(savedZoom!==null)setZoom(savedZoom,false);else setZoom(100,false)}catch(e){setZoom(100,false)}
+data=load(year);$('#yearPickerTrigger').textContent=year+' ▾';renderYearPicker();render();updateUndoButton();
+
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>

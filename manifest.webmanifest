@@ -1,0 +1,16 @@
+{
+  "name": "Gold Family",
+  "short_name": "Gold Family",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#D71920",
+  "icons": [
+    {
+      "src": "./gold-family-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

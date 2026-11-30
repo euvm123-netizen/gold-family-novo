@@ -61,8 +61,8 @@ td:last-child,th:last-child{border-right:0}
 .line-name{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:550}
 .del{border:0;background:transparent;color:#b8aa94;font-size:15px;cursor:pointer;padding:0 3px;line-height:1}
 .del:hover{color:var(--red)}
-.moneycell{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;min-width:76px;min-height:27px;padding:5px 2px 0}
-.amount{width:66px;min-width:0;border:1px solid transparent;border-radius:5px;padding:2px 1px;text-align:center;background:transparent;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.moneycell{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;min-width:92px;min-height:27px;padding:5px 2px 0}
+.amount{width:82px;min-width:0;border:1px solid transparent;border-radius:5px;padding:2px 1px;text-align:center;background:transparent;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;letter-spacing:0.02em}
 .amount:focus{outline:1px solid #00A6A0;background:#FFFFFF;border-color:#00A6A0}
 .pct{position:absolute;top:1px;right:2px;border:0;border-radius:4px;background:transparent;color:#A9B0B5;padding:1px 3px;font-size:10px;font-weight:600;line-height:1.25;min-width:20px;cursor:pointer}
 .pct.empty{color:#B7BFC4;background:transparent;font-size:11px}
@@ -95,37 +95,28 @@ tfoot td{background:#FFF8E9}
 .total.expense-total td{background:#D71920;color:#FFFFFF}
 .total.distribution-total td{background:#FFD400;color:#513F00}
 .balance td,.balance td:first-child{background:#168A36;color:#FFFFFF}
-/* Coluna ANUAL uniforme: exatamente o azul da marca HTML. */
 thead th:last-child,tbody td:last-child{background:#0066CC!important;color:#FFFFFF!important;border-left:1px solid #FFFFFF!important;font-weight:850}
 tbody tr.total td:last-child,tbody tr.balance td:last-child{background:#0066CC!important;color:#FFFFFF!important;font-weight:900}
 .addrow td{background:#F7F9FA;color:#65727A}
 .addrow button{color:#0066CC}
-/* Cabeçalho azul forte e edição direta em todos os campos editáveis */
 .amount:focus,.pct-input:focus,.inline-edit:focus{outline:2px solid #0066CC!important;background:#FFFFFF!important;border-color:#0066CC!important;color:#17212B!important;box-shadow:0 0 0 2px #0066CC18}
 .pct-input{position:absolute;top:1px;right:2px;width:36px;min-width:30px;border:1px solid transparent;border-radius:4px;background:transparent;color:#A9B0B5;padding:1px 2px;font:600 10px/1.25 system-ui;text-align:center;cursor:text}
 .pct-input:focus{z-index:2}
 .inline-edit{min-width:0;max-width:100%;width:100%;border:1px solid #0066CC;border-radius:4px;background:#fff;color:var(--ink);font:inherit;padding:3px 4px}
 .budget-title.inline-edit{width:100%;min-width:110px;font-weight:800;text-align:left}
 
-
-/* Correção visual: meses uniformes e coluna ANUAL contínua. */
 .income-row td,.income-row td:first-child{background:#F0FBDD!important;color:#315A20!important}
 .expense-row td,.expense-row td:first-child{background:#FFF0F0!important;color:#8F1018!important}
 .distribution-row td,.distribution-row td:first-child{background:#FFF8CC!important;color:#765B00!important}
-/* Coluna ANUAL em roxo suave, harmonizada com as restantes áreas. */
 tbody tr>td:last-child{background:#F1E8F6!important;color:#624477!important;font-weight:800;border-left:2px solid #D7C4E3!important}
 tbody tr.total>td:last-child{background:#E5D6EE!important;color:#57366D!important;font-weight:900;border-left:2px solid #C5A9D7!important}
 tbody tr.section>td:last-child{background:#B58ACB!important;color:#38234A!important;border-left:2px solid #A879C2!important}
 tbody tr.addrow>td:last-child{background:#F1E8F6!important;color:#624477!important;border-left:2px solid #D7C4E3!important}
 tbody tr.balance>td:last-child{background:#DCC8E8!important;color:#57366D!important;border-left:2px solid #C5A9D7!important}
 
-
-/* Coluna ANUAL: azul idêntico ao cabeçalho ORÇAMENTO, em toda a altura. */
 thead th:last-child,
 tbody tr>td:last-child{background:#0066CC!important;color:#FFFFFF!important;border-left:1px solid #4D9BE8!important;font-weight:800}
 
-/* Fixação real das duas referências da tabela: cabeçalho e primeira coluna.
-   As células fixas têm sempre fundo opaco para impedir que as restantes passem por baixo. */
 .table-wrap{padding:0!important;scrollbar-gutter:stable!important;overscroll-behavior:contain}
 table{border-collapse:separate;border-spacing:0}
 thead th{position:sticky;top:0;z-index:20;background:#0066CC!important;color:#FFFFFF!important}
@@ -143,7 +134,6 @@ tbody tr.expense-total td:first-child{background:#D71920!important;color:#FFFFFF
 tbody tr.distribution-total td:first-child{background:#FFD400!important;color:#513F00!important}
 tbody tr.balance td:first-child{background:#168A36!important;color:#FFFFFF!important}
 
-/* Geometria retangular. O afastamento lateral fica fora da área rolável. */
 *,*::before,*::after{border-radius:0!important}
 main{padding-left:2mm!important;padding-right:2mm!important}
 .table-wrap::-webkit-scrollbar{width:8px;height:8px}
@@ -152,14 +142,12 @@ main{padding-left:2mm!important;padding-right:2mm!important}
 .yearbox,#yearPickerTrigger,.year-picker,.year-picker-head button,.year-option,
 .zoom-controls,.zoom-controls button{border-radius:0!important}
 
-
 .bottom-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:8px 0 0;padding:0 2px}
 .action-button{border:1px solid #0066CC;background:#FFFFFF;color:#0066CC;padding:9px 13px;font:700 12px system-ui;cursor:pointer;min-height:38px}
 .action-button:disabled{opacity:.42;cursor:not-allowed}
 .report-button{background:#0066CC;color:#FFFFFF}
 @media print{header,.info,.bottom-actions,.note{display:none!important}main{margin:0!important;padding:0!important;max-width:none!important}.table-wrap{overflow:visible!important;max-height:none!important;border:0!important;box-shadow:none!important}table{min-width:0!important;width:100%!important;font-size:9px!important}th,td{padding:3px 2px!important;position:static!important}th:first-child,td:first-child{position:static!important;min-width:110px!important;width:110px!important;max-width:110px!important}}
 
-/* A coluna ANUAL acompanha a cor da respetiva linha, do início ao fim. */
 tbody tr.income-row>td:last-child{background:#F0FBDD!important;color:#315A20!important;border-left:1px solid #DCE3E8!important}
 tbody tr.expense-row>td:last-child{background:#FFF0F0!important;color:#8F1018!important;border-left:1px solid #DCE3E8!important}
 tbody tr.distribution-row>td:last-child{background:#FFF8CC!important;color:#765B00!important;border-left:1px solid #DCE3E8!important}
@@ -172,14 +160,11 @@ tbody tr.section.expense>td:last-child{background:#E51B23!important;color:#FFFFF
 tbody tr.section.distribution>td:last-child{background:#FFD400!important;color:#513F00!important;border-left:1px solid #DCE3E8!important}
 tbody tr.addrow>td:last-child{background:#F7F9FA!important;color:#65727A!important;border-left:1px solid #DCE3E8!important}
 
-/* Ajustes solicitados: percentagens compactas no canto superior direito e valores dourados mais escuros. */
 .pct-input{top:0!important;right:1px!important;width:22px!important;min-width:22px!important;height:8px!important;padding:0!important;font:600 7px/1 system-ui!important;text-align:right!important;color:#B7BEC3!important;letter-spacing:-.15px!important;border:0!important;border-radius:0!important;background:transparent!important;z-index:1!important}
 .pct-input:focus{z-index:3!important;color:#7F898F!important;background:#FFFFFF!important;outline:1px solid #0066CC!important}
 tbody tr.distribution-row td,tbody tr.distribution-row td:first-child,tbody tr.distribution-row>td:last-child{color:#594500!important}
 tbody tr.distribution-total td,tbody tr.distribution-total td:first-child,tbody tr.distribution-total>td:last-child{color:#403200!important}
 
-
-/* Personalização solicitada: marca dourada e primeira coluna redimensionável. */
 :root{--first-col-width:174px}
 .brand{-webkit-text-fill-color:#D71920!important;color:#D71920!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;text-shadow:none!important}
 .crown-icon path,.crown-icon circle{fill:#D71920!important}
@@ -201,7 +186,7 @@ th:first-child,td:first-child{min-width:var(--first-col-width)!important;width:v
 <link rel="icon" type="image/svg+xml" href="./gold-family-icon.svg">
 <link rel="apple-touch-icon" href="./gold-family-icon.svg">
 <meta name="theme-color" content="#D71920">
-<script>window.GF_SHARED_DATA={"token":"gf-family-2026-import-20261121-v2","years":{"2026":[{"id":"inc1","name":"👨🏿‍💼 Vadinho","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"inc2","name":"🪙 Excel","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"inc3","name":"💚 Celeiro","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1263.77,1167.58,1167.0]},{"id":"inc4","name":"💄 Maquilhagem","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"exp1","name":"👨🏿‍💼 Vadinho","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,60.0,60.0,60.0],"pcts":[0,0,0,0,0,0,0,0,0,4.747699344,5.1388341698,5.1413881748]},{"id":"exp2","name":"👩🏽‍💼 Jéssica","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,60.0,60.0,60.0],"pcts":[0,0,0,0,0,0,0,0,0,4.747699344,5.1388341698,5.1413881748]},{"id":"exp3","name":"🏠 Habitação","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,1.3451814808,2.5694170849,2.5706940874]},{"id":"exp4","name":"👨‍🎓 Educação","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp5","name":"🚗 Mobilidade","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,380.0,400.0,400.0],"pcts":[0,0,0,0,0,0,0,0,0,30.0687625122,34.2588944655,34.2759211654]},{"id":"exp6","name":"❤️‍🩹 Saúde","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp7","name":"🏖 Viagens&aniversários","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp8","name":"⛔ Multas","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,466.76,10.0,10.0],"pcts":[0,0,0,0,0,0,0,0,0,36.9339357636,0.8564723616,0.8568980291]},{"id":"exp9","name":"🤑 Gastos adicionais","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.58,10.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,0.9061477586,0.8568980291]},{"id":"dist1","name":"🚨 Emergência","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist2","name":"💵 Investimento","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist3","name":"💰 Poupança (casa)","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist4","name":"👨‍👩‍👧‍👦 Filhos","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist5","name":"🏛 Reforma","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0] }]},"title":"ORÇAMENTO FAMILIAR 2026","zoom":100};</script>
+<script>window.GF_SHARED_DATA={"token":"gf-family-2026-import-20261121-v2","years":{"2026":[{"id":"inc1","name":"👨🏿‍💼 Vadinho","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"inc2","name":"🪙 Excel","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"inc3","name":"💚 Celeiro","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1263.77,1167.58,1167.0]},{"id":"inc4","name":"💄 Maquilhagem","type":"income","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"id":"exp1","name":"👨🏿‍💼 Vadinho","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,60.0,60.0,60.0],"pcts":[0,0,0,0,0,0,0,0,0,4.747699344,5.1388341698,5.1413881748]},{"id":"exp2","name":"👩🏽‍💼 Jéssica","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,60.0,60.0,60.0],"pcts":[0,0,0,0,0,0,0,0,0,4.747699344,5.1388341698,5.1413881748]},{"id":"exp3","name":"🏠 Habitação","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,17.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,1.3451814808,2.5694170849,2.5706940874]},{"id":"exp4","name":"👨‍🎓 Educação","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp5","name":"🚗 Mobilidade","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,380.0,400.0,400.0],"pcts":[0,0,0,0,0,0,0,0,0,30.0687625122,34.2588944655,34.2759211654]},{"id":"exp6","name":"❤️‍🩹 Saúde","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp7","name":"🏖 Viagens&aniversários","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,30.0,30.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,2.5694170849,2.5706940874]},{"id":"exp8","name":"⛔ Multas","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,466.76,10.0,10.0],"pcts":[0,0,0,0,0,0,0,0,0,36.9339357636,0.8564723616,0.8568980291]},{"id":"exp9","name":"🤑 Gastos adicionais","type":"expense","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.58,10.0],"pcts":[0,0,0,0,0,0,0,0,0,0.0,0.9061477586,0.8568980291]},{"id":"dist1","name":"🚨 Emergência","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist2","name":"💵 Investimento","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist3","name":"💰 Poupança (casa)","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist4","name":"👨‍👩‍👧‍👦 Filhos","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]},{"id":"dist5","name":"🏛 Reforma","type":"distribution","values":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,56.001999999999995,101.39999999999998,101.4],"pcts":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,20.0,20.0,20.0]}]},"title":"ORÇAMENTO FAMILIAR 2026","zoom":100};</script>
 </head>
 <body>
 <header><div class="head">
@@ -264,7 +249,6 @@ function load(y){
   const raw=localStorage.getItem(key(y));
   if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return normalizeRows(parsed)}
  }catch(e){}
- // Se o registo principal estiver ausente ou danificado, tenta recuperar a cópia automática mais recente.
  try{const history=JSON.parse(localStorage.getItem(backupKey(y))||'[]');if(Array.isArray(history)&&history.length){for(let i=history.length-1;i>=0;i--){if(Array.isArray(history[i].data)){const recovered=normalizeRows(history[i].data);localStorage.setItem(key(y),JSON.stringify(recovered));return recovered}}}}catch(e){}
  return fresh();
 }
@@ -276,7 +260,6 @@ function save(){
   const today=new Date().toISOString().slice(0,10);
   let history=[];
   try{const parsed=JSON.parse(localStorage.getItem(backupKey(year))||'[]');if(Array.isArray(parsed))history=parsed}catch(e){}
-  // Atualiza a cópia do dia; mantém até 14 cópias diárias por ano.
   const existing=history.findIndex(item=>item.date===today);
   const entry={date:today,savedAt:new Date().toISOString(),data:JSON.parse(snapshot)};
   if(existing>=0)history[existing]=entry;else history.push(entry);
@@ -288,15 +271,15 @@ function save(){
 }
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
-// Histórico de alterações para permitir reverter enganos (até 60 passos).
 const undoStack=[];
 function updateUndoButton(){const b=$('#undoAction');if(b)b.disabled=undoStack.length===0}
 function markFileDirty(){setAutoSaveStatus('',true)}
 function markFileSaved(){setAutoSaveStatus('',true)}
 function rememberUndo(){undoStack.push({year,data:JSON.parse(JSON.stringify(data)),title:$('#budgetTitle')?.textContent||'ORÇAMENTO'});if(undoStack.length>60)undoStack.shift();updateUndoButton();markFileDirty()}
-function undoLast(){if(!undoStack.length)return;save();const previous=undoStack.pop();year=previous.year;data=JSON.parse(JSON.stringify(previous.data));$('#yearPickerTrigger').textContent=year+' ▾';const title=previous.title||'ORÇAMENTO';$('#budgetTitle').textContent=title;try{localStorage.setItem(TITLE_KEY,title)}catch(e){}save();render();renderYearPicker();updateUndoButton();markFileDirty()}
+function undoLast(){if(!undoStack.length)return;save();const previous=undoStack.pop();year=previous.year;data=JSON.parse(JSON.stringify(previous.data));\( ('#yearPickerTrigger').textContent=year+' ▾';const title=previous.title||'ORÇAMENTO'; \)('#budgetTitle').textContent=title;try{localStorage.setItem(TITLE_KEY,title)}catch(e){}save();render();renderYearPicker();updateUndoButton();markFileDirty()}
 $('#undoAction').addEventListener('click',undoLast);
-function money(n){return (Number(n)||0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function formatPt(n){n=Number(n)||0;const neg=n<0;n=Math.abs(n);const parts=n.toFixed(2).split('.');let int=parts[0];const dec=parts[1];int=int.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+int+','+dec}
+function money(n){return formatPt(n)+' €'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function total(type,m){return data.filter(x=>x.type===type).reduce((s,x)=>s+(Number(x.values[m])||0),0)}
 function available(m){return total('income',m)-total('expense',m)}
@@ -314,15 +297,15 @@ function render(){
  });
 }
 function row(r){
- const tr=document.createElement('tr');tr.className='data-row '+r.type+'-row';let html=`<td><div class="line-name"><button class="name-edit" type="button" data-edit="${r.id}" title="Clique para alterar o nome">${esc(r.name)}</button><button class="del" title="Remover linha" data-del="${r.id}" aria-label="Remover ${esc(r.name)}">×</button></div></td>`;
+ const tr=document.createElement('tr');tr.className='data-row '+r.type+'-row';let html=`<td><div class="line-name"><button class="name-edit" type="button" data-edit="\( {r.id}" title="Clique para alterar o nome"> \){esc(r.name)}</button><button class="del" title="Remover linha" data-del="${r.id}" aria-label="Remover ${esc(r.name)}">×</button></div></td>`;
  for(let m=0;m<12;m++){
   let pct=r.type==='income'?'':(Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})+'%');
-  html+=`<td><div class="moneycell"><input class="amount" inputmode="decimal" aria-label="${esc(r.name)} ${months[m]} em euros" data-id="${r.id}" data-month="${m}" value="${Number(r.values[m]||0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})}"><span>€</span>${r.type==='income'?'':`<input class="pct-input" type="text" inputmode="decimal" autocomplete="off" data-pct="${r.id}" data-month="${m}" aria-label="Percentagem de ${esc(r.name)} em ${months[m]}" title="Editar percentagem" value="${Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})}%">`}</div></td>`;
+  html+=`<td><div class="moneycell"><input class="amount" inputmode="decimal" aria-label="${esc(r.name)} \( {months[m]} em euros" data-id=" \){r.id}" data-month="\( {m}" value=" \){formatPt(r.values[m]||0)}"><span>€</span>\( {r.type==='income'?'':`<input class="pct-input" type="text" inputmode="decimal" autocomplete="off" data-pct=" \){r.id}" data-month="${m}" aria-label="Percentagem de ${esc(r.name)} em \( {months[m]}" title="Editar percentagem" value=" \){Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})}%">`}</div></td>`;
  }
  html+=`<td class="annual">${money(annual(r))}</td>`;tr.innerHTML=html;return tr;
 }
-function totalRow(label,type){let tr=document.createElement('tr');tr.className='total '+type+'-total';let h=`<td>${label}</td>`;for(let m=0;m<12;m++)h+=`<td>${money(total(type,m))}</td>`;h+=`<td class="annual">${money(data.filter(x=>x.type===type).reduce((s,x)=>s+annual(x),0))}</td>`;tr.innerHTML=h;return tr}
-function balanceRow(){let tr=document.createElement('tr');tr.className='balance';let h='<td>SALDO DISPONÍVEL</td>';for(let m=0;m<12;m++)h+=`<td>${money(available(m))}</td>`;let a=0;for(let m=0;m<12;m++)a+=available(m);h+=`<td>${money(a)}</td>`;tr.innerHTML=h;return tr}
+function totalRow(label,type){let tr=document.createElement('tr');tr.className='total '+type+'-total';let h=`<td>\( {label}</td>`;for(let m=0;m<12;m++)h+=`<td> \){money(total(type,m))}</td>`;h+=`<td class="annual">${money(data.filter(x=>x.type===type).reduce((s,x)=>s+annual(x),0))}</td>`;tr.innerHTML=h;return tr}
+function balanceRow(){let tr=document.createElement('tr');tr.className='balance';let h='<td>SALDO DISPONÍVEL</td>';for(let m=0;m<12;m++)h+=`<td>\( {money(available(m))}</td>`;let a=0;for(let m=0;m<12;m++)a+=available(m);h+=`<td> \){money(a)}</td>`;tr.innerHTML=h;return tr}
 function recalcFromPct(r,m,p){let base=r.type==='expense'?total('income',m):available(m);r.pcts[m]=p;r.values[m]=Math.max(0,base*p/100)}
 function recalcPctFromValue(r,m,v){let base=r.type==='expense'?total('income',m):available(m);r.values[m]=v;r.pcts[m]=base>0?(v/base*100):0}
 function recalcDependents(m){
@@ -361,7 +344,6 @@ $('#body').addEventListener('click',e=>{
  const a=e.target.closest('[data-add]');if(a){let type=a.dataset.add;let name=prompt('Nome do novo item:');if(!name||!name.trim())return;rememberUndo();let id=type+'-'+Date.now();data.push({id,name:name.trim(),type,values:Array(12).fill(0),...(type==='income'?{}:{pcts:Array(12).fill(0)})});refresh()}
 });
 
-// Redimensionar a primeira coluna arrastando o limite direito do cabeçalho.
 const FIRST_COL_KEY='gold-family-first-column-width';
 function setFirstColumnWidth(width,persist=true){
  const w=Math.max(110,Math.min(520,Math.round(width)));
@@ -382,7 +364,6 @@ try{const savedWidth=Number(localStorage.getItem(FIRST_COL_KEY));if(savedWidth>0
  handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
 })();
 
-// Reorganizar linhas mantendo o dedo/rato pressionado e movendo a linha.
 (()=>{
  const body=$('#body');let drag=null,suppressClick=false;
  function clearMarks(){body.querySelectorAll('.drop-target,.dragging').forEach(el=>el.classList.remove('drop-target','dragging'))}
@@ -431,12 +412,12 @@ try{const savedWidth=Number(localStorage.getItem(FIRST_COL_KEY));if(savedWidth>0
  document.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}},true);
 })();
 
-function setYear(y){year=Math.max(1900,Math.min(2200,Number(y)||2026));$('#yearPickerTrigger').textContent=year+' ▾';data=load(year);$('#yearPickerTrigger').textContent=year+' ▾';renderYearPicker();render();updateUndoButton();renderYearPicker()}
+function setYear(y){year=Math.max(1900,Math.min(2200,Number(y)||2026));\( ('#yearPickerTrigger').textContent=year+' ▾';data=load(year); \)('#yearPickerTrigger').textContent=year+' ▾';renderYearPicker();render();updateUndoButton();renderYearPicker()}
 let yearWindowStart=2020;
-function renderYearPicker(){const list=$('#yearPickerList');if(!list)return;const start=Math.max(1900,Math.min(2161,yearWindowStart));yearWindowStart=start;let html='';for(let y=start;y<Math.min(2201,start+40);y++)html+=`<button type="button" class="year-option" data-year="${y}" ${y===year?'aria-current="true"':''}>${y}</button>`;list.innerHTML=html}
-function openYearPicker(){yearWindowStart=Math.max(1900,Math.min(2161,year-12));renderYearPicker();$('#yearPicker').hidden=false;$('#yearPickerTrigger').setAttribute('aria-expanded','true');requestAnimationFrame(()=>{const active=$('#yearPickerList [aria-current="true"]');if(active)active.scrollIntoView({block:'center'})})}
-function closeYearPicker(){$('#yearPicker').hidden=true;$('#yearPickerTrigger').setAttribute('aria-expanded','false')}
-$('#yearPickerTrigger').addEventListener('click',()=>$('#yearPicker').hidden?openYearPicker():closeYearPicker())
+function renderYearPicker(){const list=\( ('#yearPickerList');if(!list)return;const start=Math.max(1900,Math.min(2161,yearWindowStart));yearWindowStart=start;let html='';for(let y=start;y<Math.min(2201,start+40);y++)html+=`<button type="button" class="year-option" data-year=" \){y}" \( {y===year?'aria-current="true"':''}> \){y}</button>`;list.innerHTML=html}
+function openYearPicker(){yearWindowStart=Math.max(1900,Math.min(2161,year-12));renderYearPicker();\( ('#yearPicker').hidden=false; \)('#yearPickerTrigger').setAttribute('aria-expanded','true');requestAnimationFrame(()=>{const active=$('#yearPickerList [aria-current="true"]');if(active)active.scrollIntoView({block:'center'})})}
+function closeYearPicker(){\( ('#yearPicker').hidden=true; \)('#yearPickerTrigger').setAttribute('aria-expanded','false')}
+\( ('#yearPickerTrigger').addEventListener('click',()=> \)('#yearPicker').hidden?openYearPicker():closeYearPicker())
 $('#yearPickerList').addEventListener('click',e=>{const option=e.target.closest('[data-year]');if(!option)return;setYear(option.dataset.year);closeYearPicker()})
 $('#yearBack').addEventListener('click',()=>{yearWindowStart=Math.max(1900,yearWindowStart-10);renderYearPicker()})
 $('#yearForward').addEventListener('click',()=>{yearWindowStart=Math.min(2161,yearWindowStart+10);renderYearPicker()})
@@ -445,7 +426,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeYearPicker()})
 let zoom=100;
 function setZoom(v,persist=true){
  zoom=Math.max(0,Math.min(100,Math.round(Number(v)||0)));
- // 0% is the smallest usable setting (50% visual scale), so the controls remain accessible.
  const visualScale=0.5+(zoom/200);
  document.documentElement.style.zoom=String(visualScale);
  $('#zoomLabel').textContent=zoom+'%';

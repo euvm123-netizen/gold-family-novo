@@ -83,7 +83,6 @@ tfoot td{background:#FFF8E9}
 .mobilehint{display:none}
 @media(max-width:700px){header{padding:10px 12px}.brand-wrap{gap:0;min-height:58px}.brand{font-size:29px;letter-spacing:1.4px}.crown-icon{width:24px;height:17px;top:-13px}main{margin:12px auto;padding:0 8px}.table-wrap{max-height:calc(100vh - 145px)}.info{font-size:11px;align-items:flex-start}.toolbar-year{gap:5px}.zoom-controls{width:144px;min-height:38px}.zoom-controls button{width:34px;height:30px;flex-basis:34px}.zoom-controls span{min-width:38px}}
 
-/* Identidade cromática fixa por área */
 :root{--head-bg:#0066CC;--head-fg:#FFFFFF}
 .section.income td{background:#A8E66B;color:#214D16}
 .section.expense td{background:#E51B23;color:#FFFFFF}
@@ -278,7 +277,15 @@ function markFileSaved(){setAutoSaveStatus('',true)}
 function rememberUndo(){undoStack.push({year,data:JSON.parse(JSON.stringify(data)),title:$('#budgetTitle')?.textContent||'ORÇAMENTO'});if(undoStack.length>60)undoStack.shift();updateUndoButton();markFileDirty()}
 function undoLast(){if(!undoStack.length)return;save();const previous=undoStack.pop();year=previous.year;data=JSON.parse(JSON.stringify(previous.data));\( ('#yearPickerTrigger').textContent=year+' ▾';const title=previous.title||'ORÇAMENTO'; \)('#budgetTitle').textContent=title;try{localStorage.setItem(TITLE_KEY,title)}catch(e){}save();render();renderYearPicker();updateUndoButton();markFileDirty()}
 $('#undoAction').addEventListener('click',undoLast);
-function formatPt(n){n=Number(n)||0;const neg=n<0;n=Math.abs(n);const parts=n.toFixed(2).split('.');let int=parts[0];const dec=parts[1];int=int.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+int+','+dec}
+function formatPt(n){
+ n=Number(n)||0;
+ const neg=n<0;
+ n=Math.abs(n);
+ const parts=n.toFixed(2).split('.');
+ let int=parts[0], dec=parts[1], out='';
+ while(int.length>3){out='.'+int.slice(-3)+out;int=int.slice(0,-3)}
+ return (neg?'-':'')+int+out+','+dec;
+}
 function money(n){return formatPt(n)+' €'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function total(type,m){return data.filter(x=>x.type===type).reduce((s,x)=>s+(Number(x.values[m])||0),0)}
@@ -299,7 +306,6 @@ function render(){
 function row(r){
  const tr=document.createElement('tr');tr.className='data-row '+r.type+'-row';let html=`<td><div class="line-name"><button class="name-edit" type="button" data-edit="\( {r.id}" title="Clique para alterar o nome"> \){esc(r.name)}</button><button class="del" title="Remover linha" data-del="${r.id}" aria-label="Remover ${esc(r.name)}">×</button></div></td>`;
  for(let m=0;m<12;m++){
-  let pct=r.type==='income'?'':(Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})+'%');
   html+=`<td><div class="moneycell"><input class="amount" inputmode="decimal" aria-label="${esc(r.name)} \( {months[m]} em euros" data-id=" \){r.id}" data-month="\( {m}" value=" \){formatPt(r.values[m]||0)}"><span>€</span>\( {r.type==='income'?'':`<input class="pct-input" type="text" inputmode="decimal" autocomplete="off" data-pct=" \){r.id}" data-month="${m}" aria-label="Percentagem de ${esc(r.name)} em \( {months[m]}" title="Editar percentagem" value=" \){Number(r.pcts?.[m]??0).toLocaleString('pt-PT',{maximumFractionDigits:2})}%">`}</div></td>`;
  }
  html+=`<td class="annual">${money(annual(r))}</td>`;tr.innerHTML=html;return tr;
